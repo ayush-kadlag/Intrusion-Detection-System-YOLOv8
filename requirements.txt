@@ -1,0 +1,24 @@
+
+# Python: 3.12.x
+
+# Deep Learning Framework (NVIDIA CUDA 12.4 build)
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+
+# Object Detection and Tracking
+ultralytics==8.4.236
+
+# Computer Vision
+opencv-python==5.1.0.95
+
+# Numerical and Coordinate Processing
+numpy==2.5.5
+
+# Supporting Utilities
+Pillow
+PyYAML
+requests
+scipy
+matplotlib
+psutil
