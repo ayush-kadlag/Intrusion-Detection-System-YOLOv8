@@ -53,34 +53,28 @@ The application also displays person IDs, detection confidence, FPS and the numb
 ## Project Structure
 
 ```text
-Intrusion_Detection_System/
-│
-├── src/
-│   ├── __init__.py
-│   ├── alerts.py
-│   └── intrusion.py
-│
-├── logs/
-│   └── intrusion_log.csv
-│
-├── output/
-│   └── tracked_video.mp4
-│
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+Intrusion-Detection-System-YOLOv8/
+|
+|-- src/
+|   |-- __init__.py
+|   |-- alerts.py
+|   `-- intrusion.py
+|
+|-- main.py
+|-- requirements.txt
+|-- .gitignore
+`-- README.md
 ```
 
-Generated videos and CSV logs are excluded from GitHub through `.gitignore`. The YOLO model weights are also excluded and remain locally available.
+Generated videos, CSV logs and YOLO model weights are excluded from GitHub through `.gitignore`. They are stored locally when the application is run.
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Intrusion_Detection_System
+git clone https://github.com/ayush-kadlag/Intrusion-Detection-System-YOLOv8.git
+cd Intrusion-Detection-System-YOLOv8
 ```
 
 ### 2. Create a virtual environment
@@ -100,16 +94,20 @@ Windows PowerShell:
 ### 4. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-The requirements file specifies CUDA-enabled PyTorch 2.6.0 with CUDA 12.4 support. A compatible NVIDIA driver and GPU are required for GPU acceleration.
+**Note:** The requirements file specifies CUDA-enabled PyTorch 2.6.0 with CUDA 12.4 support. GPU acceleration requires a compatible NVIDIA GPU and driver. The project was tested with this configuration on an NVIDIA GeForce RTX 2050.
 
-### 5. Download YOLOv8 Nano weights
+The supplied PyTorch installation is intended for the CUDA-enabled development setup. CPU-only systems may require a different PyTorch installation.
 
-Download the pretrained `yolov8n.pt` model weights from the official Ultralytics YOLOv8 repository or documentation.
+### 5. Obtain YOLOv8 Nano model weights
 
-Place the downloaded file in the project root directory.
+The project uses the pretrained `yolov8n.pt` model.
+
+Obtain the weights through the official [Ultralytics YOLOv8 documentation](https://docs.ultralytics.com/models/yolov8/) and place `yolov8n.pt` in the project root directory.
+
+The model weights are not included in this GitHub repository.
 
 ### 6. Run the application
 
@@ -125,8 +123,10 @@ Press **Q** to stop the application.
 
 The application generates the following local output:
 
-- `output/tracked_video.mp4` – Processed video containing detection boxes, tracking IDs, restricted-zone visualization and alerts.
-- `logs/intrusion_log.csv` – Event history containing timestamps, ENTRY/EXIT events and person IDs.
+- `output/tracked_video.mp4` - Processed video containing detection boxes, tracking IDs, restricted-zone visualization and alerts.
+- `logs/intrusion_log.csv` - Event history containing timestamps, ENTRY/EXIT events and person IDs.
+
+These generated files are not included in the GitHub repository.
 
 ## Hardware and Development Environment
 
@@ -148,7 +148,7 @@ GPU acceleration was verified on the development system.
 
 ## Current Limitations
 
-- The restricted-zone polygon coordinates are configured for a 640 × 480 camera frame.
+- The restricted-zone polygon coordinates are configured for a 640 x 480 camera frame.
 - Eight consecutive frames are required to confirm an ENTRY or EXIT event.
 - A person first detected inside the restricted area is initialized without generating an ENTRY event.
 - Tracking performance can be affected by occlusion, lighting conditions and ID switches.
