@@ -55,6 +55,11 @@ The application also displays person IDs, detection confidence, FPS and the numb
 ```text
 Intrusion-Detection-System-YOLOv8/
 |
+|-- assets/
+|   |-- inside_restricted_zone.png
+|   |-- outside_restricted_zone.png
+|   `-- sample_intrusion_log.csv
+|
 |-- src/
 |   |-- __init__.py
 |   |-- alerts.py
@@ -126,7 +131,54 @@ The application generates the following local output:
 - `output/tracked_video.mp4` - Processed video containing detection boxes, tracking IDs, restricted-zone visualization and alerts.
 - `logs/intrusion_log.csv` - Event history containing timestamps, ENTRY/EXIT events and person IDs.
 
-These generated files are not included in the GitHub repository.
+Original generated videos and event logs are excluded from the
+GitHub repository. Selected demonstration screenshots and an
+anonymized sample CSV log are available in the `assets/` directory.
+
+## Screenshots and Results
+
+### Person Outside the Restricted Zone
+
+The system detects and tracks a person outside the predefined restricted area. A green bounding box indicates the outside status.
+
+![Person Outside Restricted Zone](assets/outside_restricted_zone.png)
+
+### Person Inside the Restricted Zone
+
+The system identifies a person inside the restricted area and displays a red bounding box with the corresponding zone status.
+
+![Person Inside Restricted Zone](assets/inside_restricted_zone.png)
+
+### Sample CSV Event Log
+
+The system automatically records ENTRY and EXIT events along with timestamps and tracking IDs.
+
+The following sample is adapted from actual test results, with timestamps converted to elapsed seconds for privacy.
+
+| Elapsed Time (seconds) | Event | Person ID |
+|---|---|---|
+| 0 | EXIT | 1 |
+| 1 | ENTRY | 1 |
+| 2 | EXIT | 1 |
+| 5 | ENTRY | 1 |
+| 6 | EXIT | 1 |
+
+[View Sample CSV Log](assets/sample_intrusion_log.csv)
+
+### Observed Performance
+
+| Parameter | Result |
+|---|---|
+| GPU | NVIDIA GeForce RTX 2050 |
+| Detection Model | YOLOv8 Nano |
+| Tracking Algorithm | ByteTrack |
+| Observed FPS (Inside Screenshot) | 29.14 |
+| Observed FPS (Outside Screenshot) | 48.62 |
+| ENTRY/EXIT Logging | Successfully tested |
+| Visual Alerts | Successfully tested |
+| Video Recording | Implemented |
+
+The FPS values are individual observations from the demonstration screenshots, not an average or formal performance benchmark.
 
 ## Hardware and Development Environment
 
@@ -144,7 +196,7 @@ These generated files are not included in the GitHub repository.
 
 GPU acceleration was verified on the development system.
 
-**Note:** The project has not been deployed or tested on NVIDIA Jetson Orin Nano hardware.
+
 
 ## Current Limitations
 
